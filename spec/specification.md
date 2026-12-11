@@ -42,7 +42,7 @@ label: Count words
 doc: Count the words in a piece of text.
 
 $namespaces:
-  binding: "https://open-cwl-extensions.github.io/cwl-operation-bindings/#"
+  binding: "https://w3id.org/open-cwl-extensions/operation-bindings/#"
 
 requirements:
   binding:ECMAScriptModuleWorker:
@@ -61,7 +61,7 @@ outputs:
 ```yaml
 cwlVersion: v1.2
 $namespaces:
-  binding: "https://open-cwl-extensions.github.io/cwl-operation-bindings/#"
+  binding: "https://w3id.org/open-cwl-extensions/operation-bindings/#"
 $graph:
   - class: Operation
     id: "#count-words"
@@ -93,7 +93,7 @@ $graph:
 
 Use standard CWL for inputs, outputs, labels, defaults, types and workflows. A tool can receive text, numbers, booleans, files and arrays using standard CWL syntax. Do not add a separate settings schema or a new file datatype.
 
-The extension does not define an execution engine. A CWL Operation specifies an interface; its implementation is chosen by an execution binding. The initial browser profile uses the independent [ECMAScriptModuleWorker binding](https://open-cwl-extensions.github.io/cwl-operation-bindings/):
+The extension does not define an execution engine. A CWL Operation specifies an interface; its implementation is chosen by an execution binding. The initial browser profile uses the independent [ECMAScriptModuleWorker binding](https://w3id.org/open-cwl-extensions/operation-bindings/):
 
 ```yaml
 requirements:
@@ -102,7 +102,7 @@ requirements:
     export: countWords
 ```
 
-Its namespace must resolve to `https://open-cwl-extensions.github.io/cwl-operation-bindings/#`. This is a draft GitHub Pages namespace; permanent identifiers such as W3ID will be considered after practical testing. Follow the binding's own specification for module resolution, runtime mapping, file handling, and security. Unknown required execution extensions MUST prevent execution. An ordinary CWL runner may reject unfamiliar requirements; the binding needs explicit support.
+Its namespace must resolve to `https://w3id.org/open-cwl-extensions/operation-bindings/#`. This is the canonical W3ID namespace for the binding; its [registration](https://github.com/perma-id/w3id.org/pull/7492) has been submitted. The binding is still experimental. Earlier GitHub Pages namespace IRIs are not aliases and must be explicitly updated in older CWL documents. Follow the binding's own specification for module resolution, runtime mapping, file handling, and security. Unknown required execution extensions MUST prevent execution. An ordinary CWL runner may reject unfamiliar requirements; the binding needs explicit support.
 
 Standard CWL File objects and native browser File objects are not identical; the runtime binding handles this mapping. CWL format identifiers are not automatically MIME wildcards. Do not introduce a custom MIME matching rule in the discovery extension.
 
@@ -116,4 +116,4 @@ The initial reference CLI is a local discovery and module-worker profile checker
 
 This extension introduces one metadata key and a discovery convention. It does not redefine CWL, provide a new tool schema, require Research Bricks, or mandate a particular execution runtime. It does not define agent-driven tasks, user-interface layouts, MCP transport or model execution policies.
 
-Use the [official Agent Skills specification](https://agentskills.io/specification), [CWL specification](https://www.commonwl.org/v1.2/), and [CWL Operation Bindings](https://open-cwl-extensions.github.io/cwl-operation-bindings/) for those respective contracts.
+Use the [official Agent Skills specification](https://agentskills.io/specification), [CWL specification](https://www.commonwl.org/v1.2/), and [CWL Operation Bindings](https://w3id.org/open-cwl-extensions/operation-bindings/) for those respective contracts.

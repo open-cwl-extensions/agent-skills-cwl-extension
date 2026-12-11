@@ -45,7 +45,7 @@ label: Count words
 doc: Count the words in a piece of text.
 
 $namespaces:
-  binding: "https://open-cwl-extensions.github.io/cwl-operation-bindings/#"
+  binding: "https://w3id.org/open-cwl-extensions/operation-bindings/#"
 
 requirements:
   binding:ECMAScriptModuleWorker:
@@ -57,7 +57,7 @@ inputs:
 
 outputs:
   count: int</code></pre></div>
-          <p class="hint">The <a href="builder.html">CWL builder</a> writes this file for you. The <a href="https://open-cwl-extensions.github.io/cwl-operation-bindings/">module-worker binding</a> tells an app how to run your JavaScript in a browser.</p>
+          <p class="hint">The <a href="builder.html">CWL builder</a> writes this file for you. The <a href="https://w3id.org/open-cwl-extensions/operation-bindings/">module-worker binding</a> tells an app how to run your JavaScript in a browser.</p>
         </article>
         <article class="step"><div class="step-heading"><span class="number">3</span><div><h3>Add the file to your skill.</h3><p>A file called SKILL.md tells an AI how to do a task. Add the line below its metadata so apps can find the CWL file.</p></div></div>
           <div class="code-panel"><div class="code-label">SKILL.md</div><pre><code>---
@@ -79,7 +79,7 @@ Count words by splitting trimmed text on whitespace.</code></pre></div>
     <section class="section split" id="with-ai"><div><span class="eyebrow">Let your AI help</span><h2>Already have a skill?</h2><p>Give your AI our developer skill. It teaches the AI how to describe your code, add CWL to your skill and check that everything fits.</p><div class="actions"><a class="button primary" href="skill.zip">Get the developer skill</a><a class="button secondary" href="https://github.com/open-cwl-extensions/agent-skills-cwl-extension/tree/main/skill-add-cwl-tools">Read the skill ↗</a></div></div><div class="soft-card"><strong>Ask your AI:</strong><p>“Add executable CWL tools to this skill. Reuse my code where possible, then validate and test it.”</p></div></section>
     <section class="section" id="check"><div class="section-intro"><span class="eyebrow">Check your work</span><h2>Does your skill fit?</h2><p>Our local checker finds the CWL file and checks that the referenced browser modules and exports exist. It does not execute your code or check the whole CWL standard.</p></div><div class="code-panel"><pre><code>npm ci
 npm run validate -- /path/to/your-skill</code></pre></div><p class="hint">Run this in a checkout of our repository with Node.js 22 or newer. <a href="https://github.com/open-cwl-extensions/agent-skills-cwl-extension/tree/main/validator">See what is checked ↗</a></p></section>
-    <section class="section resources"><h2>Want the details?</h2><div class="resource-grid"><a href="spec/"><strong>Our specification</strong><span>How apps find CWL tools in skills →</span></a><a href="https://agentskills.io/"><strong>Agent Skills</strong><span>The open format for AI instructions ↗</span></a><a href="https://www.commonwl.org/"><strong>Common Workflow Language</strong><span>The open format for tools and workflows ↗</span></a><a href="https://open-cwl-extensions.github.io/cwl-operation-bindings/"><strong>CWL Operation Bindings</strong><span>How apps run the code ↗</span></a></div></section>
+    <section class="section resources"><h2>Want the details?</h2><div class="resource-grid"><a href="spec/"><strong>Our specification</strong><span>How apps find CWL tools in skills →</span></a><a href="https://agentskills.io/"><strong>Agent Skills</strong><span>The open format for AI instructions ↗</span></a><a href="https://www.commonwl.org/"><strong>Common Workflow Language</strong><span>The open format for tools and workflows ↗</span></a><a href="https://w3id.org/open-cwl-extensions/operation-bindings/"><strong>CWL Operation Bindings</strong><span>How apps run the code ↗</span></a></div></section>
   </main>
   <footer class="wrap footer"><strong>Agent Skills CWL Extension</strong><p>An experimental, independent proposal from <a href="https://github.com/open-cwl-extensions">Open CWL Extensions</a>. Not an official Agent Skills or CWL standard.</p><a href="https://github.com/open-cwl-extensions/agent-skills-cwl-extension">Source on GitHub ↗</a></footer>
   <script type="module" src="home.mjs"></script>

@@ -14,7 +14,9 @@ This extension adds that missing information using [Common Workflow Language (CW
 
 Add a CWL file to your skill and point to it from SKILL.md. Applications that support this extension can then run your code directly. AI agents can still use the skill as before.
 
-[Start here](https://open-cwl-extensions.github.io/agent-skills-cwl-extension/) · [Describe your code with the builder](https://open-cwl-extensions.github.io/agent-skills-cwl-extension/builder.html) · [Use an AI to help](https://open-cwl-extensions.github.io/agent-skills-cwl-extension/#with-ai)
+[Start here](https://w3id.org/open-cwl-extensions/agent-skills/) · [Describe your code with the builder](https://w3id.org/open-cwl-extensions/agent-skills/builder.html) · [Use an AI to help](https://w3id.org/open-cwl-extensions/agent-skills/#with-ai)
+
+The [W3ID registration](https://github.com/perma-id/w3id.org/pull/7492) is pending; the GitHub Pages deployment remains available in the meantime.
 
 ## A first tool in three small files
 
@@ -49,7 +51,7 @@ label: Count words
 doc: Count the words in a piece of text.
 
 $namespaces:
-  binding: "https://open-cwl-extensions.github.io/cwl-operation-bindings/#"
+  binding: "https://w3id.org/open-cwl-extensions/operation-bindings/#"
 
 requirements:
   binding:ECMAScriptModuleWorker:
@@ -89,4 +91,4 @@ Replace the example path with your skill folder. The checker looks for the CWL f
 
 Experimental independent proposal, originally developed by Research Bricks and now maintained under Open CWL Extensions. It is not an official Agent Skills or CWL standard. The first target is CWL Operations with the ECMAScript module-worker binding; other CWL process types can be described but execution support depends on the host. A stable version, licensing and any upstream standardization remain future decisions.
 
-Read the [Agent Skills specification](https://agentskills.io/specification), [CWL specification](https://www.commonwl.org/v1.2/), and [binding specification](https://open-cwl-extensions.github.io/cwl-operation-bindings/). The older JSON-format experiment is separate and is not the basis for this format.
+Read the [Agent Skills specification](https://agentskills.io/specification), [CWL specification](https://www.commonwl.org/v1.2/), and [binding specification](https://w3id.org/open-cwl-extensions/operation-bindings/). The older JSON-format experiment is separate and is not the basis for this format.

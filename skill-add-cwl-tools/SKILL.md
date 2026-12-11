@@ -15,7 +15,7 @@ If creating a skill, use a folder name and SKILL.md name that match. Keep its de
 
 ## 2. Describe the code in CWL
 
-Use [CWL v1.2](https://www.commonwl.org/v1.2/) rather than a new tool schema. Follow the [discovery specification](https://open-cwl-extensions.github.io/agent-skills-cwl-extension/spec/).
+Use [CWL v1.2](https://www.commonwl.org/v1.2/) rather than a new tool schema. Follow the [discovery specification](https://w3id.org/open-cwl-extensions/agent-skills/spec/).
 
 Add the key to SKILL.md frontmatter under the existing metadata map:
 
@@ -34,7 +34,7 @@ label: Count words
 doc: Count the words in a piece of text.
 
 $namespaces:
-  binding: "https://open-cwl-extensions.github.io/cwl-operation-bindings/#"
+  binding: "https://w3id.org/open-cwl-extensions/operation-bindings/#"
 
 requirements:
   binding:ECMAScriptModuleWorker:
@@ -54,7 +54,7 @@ export function countWords({ text }) {
 }
 ```
 
-Use the function's actual input and output names. For the ECMAScript module-worker binding, accept one object of named inputs and return an object of named outputs or a Promise of that object. Use native File for CWL File and arrays for CWL array types. Follow the [binding specification](https://open-cwl-extensions.github.io/cwl-operation-bindings/). WebAssembly may be used inside the module. Avoid Node-only APIs and DOM dependencies for this binding.
+Use the function's actual input and output names. For the ECMAScript module-worker binding, accept one object of named inputs and return an object of named outputs or a Promise of that object. Use native File for CWL File and arrays for CWL array types. Follow the [binding specification](https://w3id.org/open-cwl-extensions/operation-bindings/). WebAssembly may be used inside the module. Avoid Node-only APIs and DOM dependencies for this binding.
 
 For several tools, put the processes under `$graph` in the same CWL document with explicit unique fragment IDs, keeping cwlVersion and $namespaces at the top. Use the [complete examples](https://github.com/open-cwl-extensions/agent-skills-cwl-extension/tree/main/examples). Standard CWL types include string, int, double, boolean, File, File[], string[] and optional types. Use CWL defaults where appropriate; do not create a separate settings declaration.
 

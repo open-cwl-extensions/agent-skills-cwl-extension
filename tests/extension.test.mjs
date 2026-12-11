@@ -57,6 +57,7 @@ test('builder generates valid YAML for the documented single operation',async t=
   const skill=await fixture(t);
   const yaml=generate([firstTool()]),cwl=parse(yaml);
   assert.equal(cwl.class,'Operation');
+  assert.equal(cwl.$namespaces.binding,'https://w3id.org/open-cwl-extensions/operation-bindings/#');
   assert.equal(cwl.inputs.text,'string');
   assert.equal(cwl.outputs.count,'int');
   await fs.writeFile(path.join(skill,'tools.cwl'),yaml);

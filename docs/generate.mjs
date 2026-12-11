@@ -1,4 +1,4 @@
-export const NAMESPACE = 'https://open-cwl-extensions.github.io/cwl-operation-bindings/#';
+export const NAMESPACE = 'https://w3id.org/open-cwl-extensions/operation-bindings/#';
 export const TYPES = [
   ['string','Text'],
   ['int','Whole number'],
