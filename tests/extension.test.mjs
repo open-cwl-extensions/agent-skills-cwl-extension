@@ -99,3 +99,20 @@ test('trusted example functions return the declared values and native files',asy
   assert.equal(await result.text(),'ABC');
   assert.equal(result.type,'text/plain');
 });
+
+test('website preserves the example, builder and existing entry points', async () => {
+  const page = name => fs.readFile(path.join(root, 'docs', name), 'utf8');
+  const [home, example, builder, layout] = await Promise.all([
+    page('index.html'), page('example.html'), page('builder.html'), page('_layouts/default.html')
+  ]);
+  assert.match(home, /href="example\.html"/);
+  for (const id of ['first', 'with-ai', 'check']) assert.ok(home.includes('id="' + id + '"'));
+  assert.ok(home.includes('href="skill.zip"'));
+  for (const id of ['sample', 'count', 'count-result']) assert.ok(example.includes('id="' + id + '"'));
+  assert.ok(example.includes('src="home.mjs"'));
+  for (const id of ['tool-tabs','add-tool','remove-tool','tool-title','tool-description','tool-id','module','function','inputs','outputs','add-input','add-output','errors','yaml','download','copy','status','stub']) {
+    assert.ok(builder.includes('id="' + id + '"'), 'Missing builder control: ' + id);
+  }
+  assert.ok(builder.includes('src="builder.mjs"'));
+  assert.ok(layout.includes('/example.html'));
+});

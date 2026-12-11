@@ -1,4 +1,4 @@
 title: Agent Skills CWL Extension
-description: Let apps run the code in your skills.
+description: Run the code in Agent Skills without an AI agent.
 markdown: kramdown
 exclude: []
