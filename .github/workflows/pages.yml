@@ -1,4 +1,4 @@
-name: Publish website
+name: Publish specification
 on:
   push:
     branches: [main]
@@ -16,10 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
-      - name: Publish the single source specification and examples
+      - name: Publish reference examples and developer skill
         run: |
-          mkdir -p docs/spec docs/examples
-          { printf '%s\n' '---' 'layout: default' 'title: Specification' '---'; cat spec/specification.md; } > docs/spec/index.md
+          mkdir -p docs/examples
           cp -R examples/. docs/examples/
           zip -r docs/skill.zip skill-add-cwl-tools
       - uses: actions/jekyll-build-pages@v1

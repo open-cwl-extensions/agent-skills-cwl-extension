@@ -1,4 +1,4 @@
-name: Check examples and CWL builder
+name: Check specification and examples
 on: [push, pull_request]
 permissions:
   contents: read
@@ -14,4 +14,4 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run validate -- examples/text-tools examples/file-tools skill-add-cwl-tools
-      - run: node --check docs/builder.mjs && node --check docs/home.mjs && node --check docs/example-worker.mjs
+      - run: node --check validator/validate.mjs

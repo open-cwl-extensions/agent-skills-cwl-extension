@@ -1,4 +1,4 @@
 title: Agent Skills CWL Extension
-description: Run the code in Agent Skills without an AI agent.
+description: An independent extension for discovering CWL processes in Agent Skills.
+theme: jekyll-theme-primer
 markdown: kramdown
-exclude: []

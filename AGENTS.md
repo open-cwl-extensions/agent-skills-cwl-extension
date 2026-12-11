@@ -2,20 +2,18 @@
 
 **Explain and design everything as simply as possible: could a five-year-old understand what it is, why it matters, and what to do next?**
 
-- Use everyday words first. Introduce a technical term only when it helps, and explain it through a concrete example. Keep the tone respectful and not childish.
-- Make the next action obvious; remove unnecessary options, explanations and steps. Keep technical precision in the specification, behind the simple introduction.
-- Keep one source of truth in `spec/`; publish it to the website rather than maintaining a second specification.
-- Reuse Agent Skills and CWL. Do not invent a parallel tool or workflow schema. Keep `metadata.cwl-tools` and the separate CWL Operation Bindings contract consistent across documentation, examples, builder and validator.
-- Test generated CWL, examples and error cases. Never execute untrusted skill code just to validate it. Do not call a check full CWL validation unless it actually validates the complete standard and required extensions.
-- For product examples, a Brick is a reusable tool and Buddy is the AI helper; keep those names straightforward and out of the technical format.
+- Use everyday words first. Assume the reader may be new to CWL and programming. Explain technical terms through concrete examples. Keep the tone respectful, not childish.
+- Maintain one canonical document in `docs/index.md`: a short, plain-language introduction followed by the formal specification. Keep normative requirements technically precise.
+- Reuse Agent Skills and CWL. Do not invent a parallel tool or workflow schema. Keep `metadata.cwl-tools` and the separate CWL Operation Bindings contract consistent across the specification, examples and validator.
+- Test examples, local discovery and errors. Never execute untrusted skill code just to validate it. Do not claim full CWL validation unless it actually validates the standard and required extensions.
 
-## Website design
+## Website and scope
 
-The website is a compact developer reference, not a marketing landing page. Put the simplest explanation and next step on the home page; keep detailed examples, the interactive demo, and the formal specification on their own pages. Do not remove working functionality to make a page look simpler.
+This repository publishes an independent technical specification, not a Research Bricks product website.
 
-- Use a white background, near-black text, clearly recognizable links, and a consistent typographic hierarchy. Reserve the monospace face for code and file names. Do not apply Research Bricks product branding to this independent specification.
-- Avoid decorative overlines, badges, gradients, shadows, generic feature-card grids, rounded containers around ordinary prose, oversized promotional headings, and repeated calls to action. Use borders where they separate related content or define controls.
-- Write specific headings and short, plain explanations. Assume the reader is new to CWL and may be new to programming. Explain unfamiliar terms in everyday words before using them. Show what goes in and what comes out with a real example. Keep navigation consistent; give each page one clear job.
-- Check keyboard focus, readable contrast, 44 px controls, narrow mobile layouts, horizontal scrolling inside code samples, and the complete example and builder interactions. Do not claim a visual or browser test that was not actually run.
+- Use the same GitHub Pages Jekyll Primer theme as [CWL Operation Bindings](https://github.com/open-cwl-extensions/cwl-operation-bindings). Prefer Markdown and the default theme rather than custom layouts or styles.
+- Keep the page in two parts: a short introduction and the specification. Minimal code examples and links are useful; decorative images, illustrations, marketing sections and interactive product interfaces do not belong on this site.
+- Keep reference examples and static validation close to the specification. Product-facing tools, interactive builders, onboarding and Research Bricks branding belong in Research Bricks. The previous interactive prototype is preserved on `prototype-interactive-tools`.
+- Check headings, links, code examples and mobile readability. Do not claim browser or visual testing unless it was actually performed.
 
-Reference: [De-slop My Design — AI Design No-Nos](https://deslopmydesign.com/no-nos). These are project-specific design decisions informed by the reference, not a copy of its prompt.
+Design reference: [De-slop My Design](https://deslopmydesign.com/no-nos).

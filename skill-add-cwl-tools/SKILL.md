@@ -15,7 +15,7 @@ If creating a skill, use a folder name and SKILL.md name that match. Keep its de
 
 ## 2. Describe the code in CWL
 
-Use [CWL v1.2](https://www.commonwl.org/v1.2/) rather than a new tool schema. Follow the [discovery specification](https://w3id.org/open-cwl-extensions/agent-skills/spec/).
+Use [CWL v1.2](https://www.commonwl.org/v1.2/) rather than a new tool schema. Follow the [discovery specification](https://w3id.org/open-cwl-extensions/agent-skills/#specification).
 
 Add the key to SKILL.md frontmatter under the existing metadata map:
 
