@@ -42,7 +42,7 @@ label: Count words
 doc: Count the words in a piece of text.
 
 $namespaces:
-  binding: "https://researchbricks.github.io/cwl-operation-bindings/#"
+  binding: "https://open-cwl-extensions.github.io/cwl-operation-bindings/#"
 
 requirements:
   binding:ECMAScriptModuleWorker:
@@ -61,7 +61,7 @@ outputs:
 ```yaml
 cwlVersion: v1.2
 $namespaces:
-  binding: "https://researchbricks.github.io/cwl-operation-bindings/#"
+  binding: "https://open-cwl-extensions.github.io/cwl-operation-bindings/#"
 $graph:
   - class: Operation
     id: "#count-words"
@@ -93,7 +93,7 @@ $graph:
 
 Use standard CWL for inputs, outputs, labels, defaults, types and workflows. A tool can receive text, numbers, booleans, files and arrays using standard CWL syntax. Do not add a separate settings schema or a new file datatype.
 
-The extension does not define an execution engine. A CWL Operation specifies an interface; its implementation is chosen by an execution binding. The initial browser profile uses the independent [ECMAScriptModuleWorker binding](https://researchbricks.github.io/cwl-operation-bindings/):
+The extension does not define an execution engine. A CWL Operation specifies an interface; its implementation is chosen by an execution binding. The initial browser profile uses the independent [ECMAScriptModuleWorker binding](https://open-cwl-extensions.github.io/cwl-operation-bindings/):
 
 ```yaml
 requirements:
@@ -102,7 +102,7 @@ requirements:
     export: countWords
 ```
 
-Its namespace must resolve to `https://researchbricks.github.io/cwl-operation-bindings/#`. Follow the binding's own specification for module resolution, runtime mapping, file handling, and security. Unknown required execution extensions MUST prevent execution. An ordinary CWL runner may reject unfamiliar requirements; the binding needs explicit support.
+Its namespace must resolve to `https://open-cwl-extensions.github.io/cwl-operation-bindings/#`. This is a draft GitHub Pages namespace; permanent identifiers such as W3ID will be considered after practical testing. Follow the binding's own specification for module resolution, runtime mapping, file handling, and security. Unknown required execution extensions MUST prevent execution. An ordinary CWL runner may reject unfamiliar requirements; the binding needs explicit support.
 
 Standard CWL File objects and native browser File objects are not identical; the runtime binding handles this mapping. CWL format identifiers are not automatically MIME wildcards. Do not introduce a custom MIME matching rule in the discovery extension.
 
@@ -110,10 +110,10 @@ Standard CWL File objects and native browser File objects are not identical; the
 
 Validate the underlying skill against Agent Skills and the referenced documents against CWL, including the schema for any required extension. Check the discovery key, local path safety, process identities, and applicable binding declarations. Do not evaluate untrusted implementation code during static validation.
 
-The initial reference CLI is a local discovery and module-worker profile checker, not a complete CWL validator. It supports self-contained YAML/JSON process descriptions and the binding above, verifies local module paths and static named exports, and reports unsupported features separately. Full upstream validator integration, resolution of arbitrary CWL imports, workflow type checking, and execution conformance are not provided yet. See the [validator scope](https://github.com/researchbricks/agent-skills-cwl-extension/tree/main/validator).
+The initial reference CLI is a local discovery and module-worker profile checker, not a complete CWL validator. It supports self-contained YAML/JSON process descriptions and the binding above, verifies local module paths and static named exports, and reports unsupported features separately. Full upstream validator integration, resolution of arbitrary CWL imports, workflow type checking, and execution conformance are not provided yet. See the [validator scope](https://github.com/open-cwl-extensions/agent-skills-cwl-extension/tree/main/validator).
 
 ## 5. Scope
 
 This extension introduces one metadata key and a discovery convention. It does not redefine CWL, provide a new tool schema, require Research Bricks, or mandate a particular execution runtime. It does not define agent-driven tasks, user-interface layouts, MCP transport or model execution policies.
 
-Use the [official Agent Skills specification](https://agentskills.io/specification), [CWL specification](https://www.commonwl.org/v1.2/), and [CWL Operation Bindings](https://researchbricks.github.io/cwl-operation-bindings/) for those respective contracts.
+Use the [official Agent Skills specification](https://agentskills.io/specification), [CWL specification](https://www.commonwl.org/v1.2/), and [CWL Operation Bindings](https://open-cwl-extensions.github.io/cwl-operation-bindings/) for those respective contracts.

@@ -15,7 +15,7 @@ If creating a skill, use a folder name and SKILL.md name that match. Keep its de
 
 ## 2. Describe the code in CWL
 
-Use [CWL v1.2](https://www.commonwl.org/v1.2/) rather than a new tool schema. Follow the [discovery specification](https://researchbricks.github.io/agent-skills-cwl-extension/spec/).
+Use [CWL v1.2](https://www.commonwl.org/v1.2/) rather than a new tool schema. Follow the [discovery specification](https://open-cwl-extensions.github.io/agent-skills-cwl-extension/spec/).
 
 Add the key to SKILL.md frontmatter under the existing metadata map:
 
@@ -34,7 +34,7 @@ label: Count words
 doc: Count the words in a piece of text.
 
 $namespaces:
-  binding: "https://researchbricks.github.io/cwl-operation-bindings/#"
+  binding: "https://open-cwl-extensions.github.io/cwl-operation-bindings/#"
 
 requirements:
   binding:ECMAScriptModuleWorker:
@@ -54,15 +54,15 @@ export function countWords({ text }) {
 }
 ```
 
-Use the function's actual input and output names. For the ECMAScript module-worker binding, accept one object of named inputs and return an object of named outputs or a Promise of that object. Use native File for CWL File and arrays for CWL array types. Follow the [binding specification](https://researchbricks.github.io/cwl-operation-bindings/). WebAssembly may be used inside the module. Avoid Node-only APIs and DOM dependencies for this binding.
+Use the function's actual input and output names. For the ECMAScript module-worker binding, accept one object of named inputs and return an object of named outputs or a Promise of that object. Use native File for CWL File and arrays for CWL array types. Follow the [binding specification](https://open-cwl-extensions.github.io/cwl-operation-bindings/). WebAssembly may be used inside the module. Avoid Node-only APIs and DOM dependencies for this binding.
 
-For several tools, put the processes under `$graph` in the same CWL document with explicit unique fragment IDs, keeping cwlVersion and $namespaces at the top. Use the [complete examples](https://github.com/researchbricks/agent-skills-cwl-extension/tree/main/examples). Standard CWL types include string, int, double, boolean, File, File[], string[] and optional types. Use CWL defaults where appropriate; do not create a separate settings declaration.
+For several tools, put the processes under `$graph` in the same CWL document with explicit unique fragment IDs, keeping cwlVersion and $namespaces at the top. Use the [complete examples](https://github.com/open-cwl-extensions/agent-skills-cwl-extension/tree/main/examples). Standard CWL types include string, int, double, boolean, File, File[], string[] and optional types. Use CWL defaults where appropriate; do not create a separate settings declaration.
 
 If the code is a CLI or a different runtime, describe it using an appropriate standard CWL process or supported binding. Clearly state that the first browser profile cannot run arbitrary Python, command-line tools or other runtimes.
 
 ## 3. Check and test
 
-Use the repository's [validator](https://github.com/researchbricks/agent-skills-cwl-extension/tree/main/validator). If available, also use the official Agent Skills and CWL validation tools, with the appropriate CWL extension schema. The reference CLI is a profile checker, not full CWL conformance certification.
+Use the repository's [validator](https://github.com/open-cwl-extensions/agent-skills-cwl-extension/tree/main/validator). If available, also use the official Agent Skills and CWL validation tools, with the appropriate CWL extension schema. The reference CLI is a profile checker, not full CWL conformance certification.
 
 From a checkout of the extension repository, with Node.js 22+:
 

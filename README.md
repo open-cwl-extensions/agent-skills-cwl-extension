@@ -14,7 +14,7 @@ This extension adds that missing information using [Common Workflow Language (CW
 
 Add a CWL file to your skill and point to it from SKILL.md. Applications that support this extension can then run your code directly. AI agents can still use the skill as before.
 
-[Start here](https://researchbricks.github.io/agent-skills-cwl-extension/) · [Describe your code with the builder](https://researchbricks.github.io/agent-skills-cwl-extension/builder.html) · [Use an AI to help](https://researchbricks.github.io/agent-skills-cwl-extension/#with-ai)
+[Start here](https://open-cwl-extensions.github.io/agent-skills-cwl-extension/) · [Describe your code with the builder](https://open-cwl-extensions.github.io/agent-skills-cwl-extension/builder.html) · [Use an AI to help](https://open-cwl-extensions.github.io/agent-skills-cwl-extension/#with-ai)
 
 ## A first tool in three small files
 
@@ -49,7 +49,7 @@ label: Count words
 doc: Count the words in a piece of text.
 
 $namespaces:
-  binding: "https://researchbricks.github.io/cwl-operation-bindings/#"
+  binding: "https://open-cwl-extensions.github.io/cwl-operation-bindings/#"
 
 requirements:
   binding:ECMAScriptModuleWorker:
@@ -63,7 +63,7 @@ outputs:
   count: int
 ```
 
-In this example, the code takes a piece of text and returns a number. The independent [CWL Operation Bindings](https://github.com/researchbricks/cwl-operation-bindings) extension tells the application how to run the JavaScript function in a browser. The application must support that binding. Your code does not need a special Research Bricks library.
+In this example, the code takes a piece of text and returns a number. The independent [CWL Operation Bindings](https://github.com/open-cwl-extensions/cwl-operation-bindings) extension tells the application how to run the JavaScript function in a browser. The application must support that binding. Your code does not need a special library from this project.
 
 ## What's in this repository?
 
@@ -87,6 +87,6 @@ Replace the example path with your skill folder. The checker looks for the CWL f
 
 ## Status
 
-Experimental independent proposal, maintained by Research Bricks. It is not an official Agent Skills or CWL standard. The first target is CWL Operations with the ECMAScript module-worker binding; other CWL process types can be described but execution support depends on the host. A stable version, licensing and any upstream standardization remain future decisions.
+Experimental independent proposal, originally developed by Research Bricks and now maintained under Open CWL Extensions. It is not an official Agent Skills or CWL standard. The first target is CWL Operations with the ECMAScript module-worker binding; other CWL process types can be described but execution support depends on the host. A stable version, licensing and any upstream standardization remain future decisions.
 
-Read the [Agent Skills specification](https://agentskills.io/specification), [CWL specification](https://www.commonwl.org/v1.2/), and [binding specification](https://researchbricks.github.io/cwl-operation-bindings/). The older JSON-format experiment is separate and is not the basis for this format.
+Read the [Agent Skills specification](https://agentskills.io/specification), [CWL specification](https://www.commonwl.org/v1.2/), and [binding specification](https://open-cwl-extensions.github.io/cwl-operation-bindings/). The older JSON-format experiment is separate and is not the basis for this format.

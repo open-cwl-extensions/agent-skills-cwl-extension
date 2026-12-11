@@ -1,6 +1,6 @@
 cwlVersion: v1.2
 $namespaces:
-  binding: "https://researchbricks.github.io/cwl-operation-bindings/#"
+  binding: "https://open-cwl-extensions.github.io/cwl-operation-bindings/#"
 $graph:
   - class: Operation
     id: "#count-words"

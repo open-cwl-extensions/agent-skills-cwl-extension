@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 import { parse } from 'yaml';
 
-export const NS = 'https://researchbricks.github.io/cwl-operation-bindings/#';
+export const NS = 'https://open-cwl-extensions.github.io/cwl-operation-bindings/#';
 const bindingClass = NS + 'ECMAScriptModuleWorker';
 const classes = new Set(['Operation', 'CommandLineTool', 'ExpressionTool', 'Workflow']);
 const primitive = new Set(['null','boolean','int','long','float','double','string','File']);
