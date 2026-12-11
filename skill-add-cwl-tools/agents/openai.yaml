@@ -1,0 +1,4 @@
+interface:
+  display_name: "Add CWL tools to a skill"
+  short_description: "Describe code as executable CWL tools."
+  default_prompt: "Add executable CWL tools to this Agent Skill and validate the result."

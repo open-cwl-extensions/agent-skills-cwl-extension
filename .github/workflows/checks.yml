@@ -1,0 +1,17 @@
+name: Check examples and CWL builder
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run validate -- examples/text-tools examples/file-tools skill-add-cwl-tools
+      - run: node --check docs/builder.mjs && node --check docs/home.mjs && node --check docs/example-worker.mjs

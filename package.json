@@ -1,0 +1,16 @@
+{
+  "name": "@researchbricks/agent-skills-cwl-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node --experimental-vm-modules validator/validate.mjs",
+    "test": "node --experimental-vm-modules --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  }
+}
