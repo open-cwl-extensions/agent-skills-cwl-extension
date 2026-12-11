@@ -15,7 +15,7 @@ With this extension, you add a [CWL](https://www.commonwl.org/) file that tells 
 
 ## Specification
 
-**Status: experimental draft 0.1.** This is an independent proposal built on [Agent Skills](https://agentskills.io/specification) and [Common Workflow Language (CWL) v1.2](https://www.commonwl.org/v1.2/). It is not part of either upstream standard.
+**Status: experimental draft 0.1.** This is an independent proposal built on [Agent Skills](https://agentskills.io/specification) and [Common Workflow Language (CWL)](https://www.commonwl.org/). It is not part of either upstream standard.
 
 This extension lets a skill make CWL processes discoverable by compatible applications. CWL defines the processes, their inputs and outputs, and how they connect. This document defines only how a skill exposes them.
 
@@ -32,22 +32,43 @@ metadata:
 ---
 ```
 
-The value MUST be a nonempty skill-root-relative path to a CWL v1.2 document (YAML or JSON). The recommended filename is `tools.cwl`. Other filenames are allowed. The value MUST NOT be an inline document, list, absolute path, remote URL, query or fragment. It and any required local resources MUST remain within the skill package after path and symlink resolution. The key is distinct from the Agent Skills `allowed-tools` field, which concerns tool permissions.
+The value MUST be a nonempty skill-root-relative path to a CWL document (YAML or JSON). The recommended filename is `tools.cwl`. Other filenames are allowed. The value MUST NOT be an inline document, list, absolute path, remote URL, query or fragment. It and any required local resources MUST remain within the skill package after path and symlink resolution. The key is distinct from the Agent Skills `allowed-tools` field, which concerns tool permissions.
 
 If the key is absent, the extension exposes no processes. A skill with or without this key remains a regular Agent Skill; its instructions are not replaced by the executable tools.
 
 ### 2. Exposed processes
 
-The referenced document MUST declare `cwlVersion: v1.2` and be a valid CWL process document or packed CWL document under the applicable schemas.
+The referenced document MUST declare its CWL version (`cwlVersion`) and be a valid CWL process document or packed CWL document under the applicable schemas for that version. This discovery extension does not require a particular CWL version. The host MUST support the declared CWL version, process class and required extensions before executing a process. The browser examples and binding-profile checks in this repository use CWL v1.2; this is not a restriction on discovery.
 
 - For a single top-level process, expose that process. Its CWL ID, if declared, identifies it; otherwise its document URI identifies it.
 - For a packed document with `$graph`, expose each top-level process in the graph by its explicit unique CWL ID. Embedded processes inside workflow steps are not separately exposed. Use the CWL document URI and fragment to refer to an individual process.
 
 This is a discovery rule, not a change to CWL's entrypoint selection. A standard CWL runner still follows its own fragment and `#main` rules when executing a packed document.
 
-Valid CWL process classes include Operation, CommandLineTool, ExpressionTool and Workflow. A host MAY support a subset. It MUST NOT claim an unsupported process is executable. A host SHOULD retain the exact package version or digest, process URI and effective inputs in saved workflows or run records.
+Any process class valid under the declared CWL version is permitted, including `CommandLineTool`, `ExpressionTool`, `Workflow` and, where available, `Operation`. A host MAY support a subset of CWL versions and process classes. It MUST NOT claim an unsupported process is executable. A host SHOULD retain the exact package version or digest, process URI and effective inputs in saved workflows or run records.
 
-#### One tool
+#### A command-line tool (CWL v1.0)
+
+A skill can expose an ordinary command-line program without an execution binding. This example passes a message to `echo` and captures the output in a file:
+
+```yaml
+cwlVersion: v1.0
+class: CommandLineTool
+baseCommand: echo
+inputs:
+  message:
+    type: string
+    inputBinding:
+      position: 1
+stdout: output.txt
+outputs:
+  result:
+    type: File
+    outputBinding:
+      glob: output.txt
+```
+
+#### One tool with a browser binding
 
 ```yaml
 cwlVersion: v1.2
@@ -108,7 +129,7 @@ $graph:
 
 Use standard CWL for inputs, outputs, labels, defaults, types and workflows. A tool can receive text, numbers, booleans, files and arrays using standard CWL syntax. Do not add a separate settings schema or a new file datatype.
 
-The extension does not define an execution engine. A CWL Operation specifies an interface; its implementation is chosen by an execution binding. The initial browser profile uses the independent [ECMAScriptModuleWorker binding](https://w3id.org/open-cwl-extensions/operation-bindings/):
+The extension does not define an execution engine. Standard CWL processes such as `CommandLineTool` and `Workflow` can be executed by a compatible CWL runner. A CWL Operation specifies an interface; its implementation can be chosen by an execution binding. The binding below requires CWL v1.2 or a later compatible version. The initial browser profile uses the independent [ECMAScriptModuleWorker binding](https://w3id.org/open-cwl-extensions/operation-bindings/):
 
 ```yaml
 requirements:
@@ -125,10 +146,10 @@ Standard CWL File objects and native browser File objects are not identical; the
 
 Validate the underlying skill against Agent Skills and the referenced documents against CWL, including the schema for any required extension. Check the discovery key, local path safety, process identities, and applicable binding declarations. Do not evaluate untrusted implementation code during static validation.
 
-The initial reference CLI is a local discovery and module-worker profile checker, not a complete CWL validator. It supports self-contained YAML/JSON process descriptions and the binding above, verifies local module paths and static named exports, and reports unsupported features separately. Full upstream validator integration, resolution of arbitrary CWL imports, workflow type checking, and execution conformance are not provided yet. See the [validator scope](https://github.com/open-cwl-extensions/agent-skills-cwl-extension/tree/main/validator).
+The initial reference CLI is a local discovery and module-worker profile checker, not a complete CWL validator. It discovers self-contained YAML/JSON process descriptions across declared versions and reports unsupported features separately. Detailed browser binding checks, including local module paths and static named exports, are currently limited to CWL v1.2. Other versions are reported as not covered; discovery does not establish CWL validity or execution support. Full upstream validator integration, resolution of arbitrary CWL imports, workflow type checking, and execution conformance are not provided yet. See the [validator scope](https://github.com/open-cwl-extensions/agent-skills-cwl-extension/tree/main/validator).
 
 ### 5. Scope
 
 This extension introduces one metadata key and a discovery convention. It does not redefine CWL, provide a new tool schema, require Research Bricks, or mandate a particular execution runtime. It does not define agent-driven tasks, user-interface layouts, MCP transport or model execution policies.
 
-Use the [official Agent Skills specification](https://agentskills.io/specification), [CWL specification](https://www.commonwl.org/v1.2/), and [CWL Operation Bindings](https://w3id.org/open-cwl-extensions/operation-bindings/) for those respective contracts.
+Use the [official Agent Skills specification](https://agentskills.io/specification), [CWL specification](https://www.commonwl.org/), and [CWL Operation Bindings](https://w3id.org/open-cwl-extensions/operation-bindings/) for those respective contracts.

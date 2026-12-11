@@ -79,3 +79,43 @@ test('specification site uses the shared Primer theme and the W3ID namespace', a
   assert.ok(spec.includes('../docs/index.md#specification'));
   assert.doesNotMatch(page, /builder\.html|<img\b|<svg\b|!\[/);
 });
+
+test('discovery accepts a standard command-line tool in different CWL versions', async t => {
+  const skill = await fixture(t);
+  const example = path.join(root, 'examples/command-line-tool');
+  const actual = await validateSkill(example);
+  assert.equal(actual.count, 1);
+  assert.match(actual.warnings.join(' '), /CWL version v1\.0 discovered/);
+  const cwl = await fs.readFile(path.join(example, 'tools.cwl'), 'utf8');
+  for (const version of ['v1.0', 'v1.1', 'v1.2', 'v1.3', 'v99.0']) {
+    await fs.writeFile(path.join(skill, 'tools.cwl'), cwl.replace('v1.0', version));
+    const result = await validateSkill(skill);
+    assert.equal(result.count, 1);
+    assert.match(result.warnings.join(' '), /not covered/);
+    if (version !== 'v1.2') assert.ok(result.warnings.some(w => w.includes('CWL version ' + version + ' discovered')));
+  }
+});
+test('unknown version and class are discovered with a warning, not certified', async t => {
+  const skill = await fixture(t);
+  await fs.writeFile(path.join(skill, 'tools.cwl'), 'cwlVersion: v99.0\nclass: FutureProcess\n');
+  const result = await validateSkill(skill);
+  assert.equal(result.count, 1);
+  assert.ok(result.warnings.some(w => w.includes('v99.0')));
+  assert.ok(result.warnings.some(w => w.includes('FutureProcess')));
+});
+test('missing, empty and non-string CWL versions are rejected', async t => {
+  const skill = await fixture(t);
+  for (const header of ['', 'cwlVersion: ""\n', 'cwlVersion: 1.2\n']) {
+    await fs.writeFile(path.join(skill, 'tools.cwl'), header + 'class: CommandLineTool\n');
+    await assert.rejects(validateSkill(skill), /nonempty cwlVersion string/);
+  }
+});
+test('browser binding profile remains checked for v1.2 only', async t => {
+  const skill = await fixture(t);
+  const file = path.join(skill, 'tools.cwl');
+  const cwl = await fs.readFile(file, 'utf8');
+  await fs.writeFile(file, cwl.replace('v1.2', 'v1.3').replace('export: countWords', 'export: notPresent'));
+  const result = await validateSkill(skill);
+  assert.equal(result.count, 2);
+  assert.match(result.warnings.join(' '), /version-specific validation/);
+});

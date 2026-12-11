@@ -13,7 +13,7 @@ metadata:
   cwl-tools: tools.cwl
 ```
 
-Compatible applications can discover and run the described processes. AI agents can still use the skill as before.
+Compatible applications can discover and run the described processes. AI agents can still use the skill as before. Any valid CWL version and process class is allowed, including ordinary command-line tools. Execution depends on the CWL versions, process classes and extensions supported by the host. The browser binding examples use CWL v1.2.
 
 ## Specification
 
@@ -42,4 +42,4 @@ The interactive builder and browser demo are preserved on the [prototype branch]
 
 Experimental independent proposal, originally developed by Research Bricks and now maintained under Open CWL Extensions. It is not an official Agent Skills or CWL standard.
 
-See the [Agent Skills specification](https://agentskills.io/specification) and the [CWL specification](https://www.commonwl.org/v1.2/) for the underlying standards.
+See the [Agent Skills specification](https://agentskills.io/specification) and the [CWL specification](https://www.commonwl.org/) for the underlying standards.

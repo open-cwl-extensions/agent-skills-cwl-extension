@@ -4,7 +4,7 @@
 
 - Use everyday words first. Assume the reader may be new to CWL and programming. Explain technical terms through concrete examples. Keep the tone respectful, not childish.
 - Maintain one canonical document in `docs/index.md`: a short, plain-language introduction followed by the formal specification. Keep normative requirements technically precise.
-- Reuse Agent Skills and CWL. Do not invent a parallel tool or workflow schema. Keep `metadata.cwl-tools` and the separate CWL Operation Bindings contract consistent across the specification, examples and validator.
+- Reuse Agent Skills and CWL. Discovery is version-independent; follow the declared CWL version and distinguish discovery from validation and execution support. Do not invent a parallel tool or workflow schema. Keep `metadata.cwl-tools` and the separate CWL Operation Bindings contract consistent across the specification, examples and validator.
 - Test examples, local discovery and errors. Never execute untrusted skill code just to validate it. Do not claim full CWL validation unless it actually validates the standard and required extensions.
 
 ## Website and scope

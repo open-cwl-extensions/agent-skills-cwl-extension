@@ -53,7 +53,7 @@ function containsDirective(value, seen = new WeakSet()) {
 }
 
 function listProcesses(doc) {
-  if (!object(doc) || doc.cwlVersion !== 'v1.2') fail('The tools document must declare cwlVersion: v1.2.');
+  if (!object(doc) || !nonempty(doc.cwlVersion)) fail('The tools document must declare a nonempty cwlVersion string.');
   if (own(doc,'$graph')) {
     if (own(doc,'class') || !Array.isArray(doc.$graph) || !doc.$graph.length) fail('A packed document needs a nonempty $graph and no root class.');
     const ids = new Set();
@@ -137,10 +137,18 @@ export async function validateSkill(input) {
   if (containsDirective(doc)) fail('External CWL imports/includes are not supported by this local checker.');
   const processes = listProcesses(doc);
   const warnings = [];
+  const checkedVersion = doc.cwlVersion === 'v1.2';
+  if (!checkedVersion) warnings.push('CWL version ' + doc.cwlVersion + ' discovered; version-specific validation and execution are not covered by this local checker.');
   for (const p of processes) {
     const prefix = p.id ?? p.label ?? 'process';
     try {
-      if (!object(p) || !classes.has(p.class)) fail('Unknown CWL process class.');
+      if (!object(p) || !nonempty(p.class)) fail('A CWL process needs a class.');
+      if (!classes.has(p.class)) {
+        if (checkedVersion) fail('Unknown CWL process class for this local checker.');
+        warnings.push(prefix + ': process class ' + p.class + ' is not covered by this local checker.');
+        continue;
+      }
+      if (!checkedVersion) continue;
       if (p.class !== 'Operation') {
         warnings.push(prefix + ': ' + p.class + ' discovered; full validation and execution not covered.');
         continue;
@@ -177,7 +185,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     for (const input of args) {
       try {
         const { count,warnings } = await validateSkill(input);
-        console.log(input + ': local checks passed (' + count + ' discovered processes).');
+        console.log(input + ': local checks completed (' + count + ' discovered processes; see notes for unsupported features).');
         for (const warning of warnings) console.warn('  Note: ' + warning);
       } catch (error) {
         console.error(input + ': ' + error.message);

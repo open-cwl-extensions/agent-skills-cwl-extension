@@ -15,7 +15,7 @@ If creating a skill, use a folder name and SKILL.md name that match. Keep its de
 
 ## 2. Describe the code in CWL
 
-Use [CWL v1.2](https://www.commonwl.org/v1.2/) rather than a new tool schema. Follow the [discovery specification](https://w3id.org/open-cwl-extensions/agent-skills/#specification).
+Use [CWL](https://www.commonwl.org/) rather than a new tool schema. Preserve an existing valid CWL version if the target host supports it. Choose the CWL version and process class appropriate to the existing code and host. A standard CommandLineTool, ExpressionTool or Workflow is fine; do not convert it to an Operation merely to use this discovery extension. The browser binding example below uses v1.2; later versions are suitable only when the necessary mechanisms and host support are compatible. Follow the [discovery specification](https://w3id.org/open-cwl-extensions/agent-skills/#specification).
 
 Add the key to SKILL.md frontmatter under the existing metadata map:
 
@@ -62,7 +62,7 @@ If the code is a CLI or a different runtime, describe it using an appropriate st
 
 ## 3. Check and test
 
-Use the repository's [validator](https://github.com/open-cwl-extensions/agent-skills-cwl-extension/tree/main/validator). If available, also use the official Agent Skills and CWL validation tools, with the appropriate CWL extension schema. The reference CLI is a profile checker, not full CWL conformance certification.
+Use the repository's [validator](https://github.com/open-cwl-extensions/agent-skills-cwl-extension/tree/main/validator). If available, also use the official Agent Skills and CWL validation tools, with the appropriate CWL extension schema. The reference CLI is a profile checker, not full CWL conformance certification. It discovers documents declaring other versions, but its detailed browser binding checks currently cover v1.2 only.
 
 From a checkout of the extension repository, with Node.js 22+:
 
