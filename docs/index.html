@@ -15,15 +15,15 @@
 <main class="wrap reading">
   <section class="intro">
     <h1>Run the code in Agent Skills without an AI agent.</h1>
-    <p class="lead">Extend <a href="https://agentskills.io/">Agent Skills</a> with <a href="https://www.commonwl.org/">Common Workflow Language (CWL)</a> so compatible applications can find and run the code inside them.</p>
+    <p class="lead">An <a href="https://agentskills.io/">Agent Skill</a> teaches an AI how to do a task. It can also contain code. With this extension, you can describe that code so an app can use it directly, without asking an AI.</p>
     <div class="actions"><a class="button primary" href="builder.html">Create a CWL file</a><a href="spec/">Read the specification</a></div>
   </section>
   <section class="section" id="first">
     <h2>How it works</h2>
-    <p>Add a CWL file that describes your code, its inputs and its outputs. Then point to it from the metadata in your <code>SKILL.md</code>.</p>
+    <p>Add a file in <a href="https://www.commonwl.org/">Common Workflow Language (CWL)</a> that tells an app which code to run, what it needs and what it gives back. Point to that file in the metadata at the top of your <code>SKILL.md</code>.</p>
     <div class="code-panel"><div class="code-label">SKILL.md <span>metadata</span></div><pre><code>metadata:
   cwl-tools: tools.cwl</code></pre></div>
-    <p>AI agents can still use the skill as before. Applications need to support the CWL process and any required <a href="https://w3id.org/open-cwl-extensions/operation-bindings/">execution binding</a>.</p>
+    <p>AI agents can still use your skill as before. Apps need to support this extension and the way your code runs, for example the <a href="https://w3id.org/open-cwl-extensions/operation-bindings/">browser binding for JavaScript</a>.</p>
     <p><a href="example.html">See a complete working example</a></p>
   </section>
   <section class="section" id="with-ai">

@@ -15,7 +15,7 @@ The website is a compact developer reference, not a marketing landing page. Put 
 
 - Use a white background, near-black text, clearly recognizable links, and a consistent typographic hierarchy. Reserve the monospace face for code and file names. Do not apply Research Bricks product branding to this independent specification.
 - Avoid decorative overlines, badges, gradients, shadows, generic feature-card grids, rounded containers around ordinary prose, oversized promotional headings, and repeated calls to action. Use borders where they separate related content or define controls.
-- Write specific headings and short, plain explanations. Keep navigation consistent; give each page one clear job.
+- Write specific headings and short, plain explanations. Assume the reader is new to CWL and may be new to programming. Explain unfamiliar terms in everyday words before using them. Show what goes in and what comes out with a real example. Keep navigation consistent; give each page one clear job.
 - Check keyboard focus, readable contrast, 44 px controls, narrow mobile layouts, horizontal scrolling inside code samples, and the complete example and builder interactions. Do not claim a visual or browser test that was not actually run.
 
 Reference: [De-slop My Design — AI Design No-Nos](https://deslopmydesign.com/no-nos). These are project-specific design decisions informed by the reference, not a copy of its prompt.

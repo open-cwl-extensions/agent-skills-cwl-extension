@@ -16,7 +16,7 @@
     <section class="example" id="first">
       <div class="section-intro"><h1>Count the words in a sentence.</h1><p>You only need three small files. Start with a function that counts words, then show an app how to use it.</p></div>
       <div class="steps">
-        <article class="step"><div class="step-heading"><span class="number">1</span><div><h3>Write the function</h3><p>Our function counts the words in a piece of text.</p></div></div>
+        <article class="step"><div class="step-heading"><span class="number">1</span><div><h2>Write the function</h2><p>Our function counts the words in a piece of text.</p></div></div>
           <div class="code-panel"><div class="code-label">text.mjs</div><pre><code>export function countWords({ text }) {
   return {
     count: text.trim()
@@ -24,7 +24,7 @@
   };
 }</code></pre></div>
         </article>
-        <article class="step"><div class="step-heading"><span class="number">2</span><div><h3>Describe the function in CWL</h3><p>CWL stands for Common Workflow Language. It is an open way to describe a piece of code, its inputs, its outputs and how tools fit together. Our code takes text and gives back a number.</p></div></div>
+        <article class="step"><div class="step-heading"><span class="number">2</span><div><h2>Describe the function in CWL</h2><p>CWL stands for Common Workflow Language. It is an open way to describe a piece of code, its inputs, its outputs and how tools fit together. Our code takes text and gives back a number.</p></div></div>
           <div class="code-panel"><div class="code-label">tools.cwl</div><pre><code>cwlVersion: v1.2
 class: Operation
 id: "#count-words"
@@ -46,7 +46,7 @@ outputs:
   count: int</code></pre></div>
           <p class="hint">The <a href="builder.html">CWL builder</a> writes this file for you. The <a href="https://w3id.org/open-cwl-extensions/operation-bindings/">module-worker binding</a> tells an app how to run your JavaScript in a browser.</p>
         </article>
-        <article class="step"><div class="step-heading"><span class="number">3</span><div><h3>Point to the CWL file</h3><p>A file called SKILL.md tells an AI how to do a task. Add the cwl-tools key to its existing metadata so apps can find the CWL file.</p></div></div>
+        <article class="step"><div class="step-heading"><span class="number">3</span><div><h2>Point to the CWL file</h2><p>A file called SKILL.md tells an AI how to do a task. Add the cwl-tools key to its existing metadata so apps can find the CWL file.</p></div></div>
           <div class="code-panel"><div class="code-label">SKILL.md</div><pre><code>---
 name: text-tools
 description: Count words in text.
